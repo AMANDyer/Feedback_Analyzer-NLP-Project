@@ -28,8 +28,6 @@
   DESCRIBE feedback;    -- see all columns
 
 ## Project Status (as of Day 2 – January 28, 2026)
-
-✅ Completed Day 1 & Day 2  
 🚀 Next: Day 3 – Feature Engineering & Model Training
 
 ### Completed Milestones
@@ -66,21 +64,19 @@
 - Selected best model (Logistic)
 - Saved vectorizer & best model to `models/`
 
-**Step 4: Issue Category Detection (NLP + Rules)**  
-Feedback categorized into areas such as:
-- Payment Issues
-- Technical Problems
-- Content Quality
-- Delivery / Access Issues
-- General Feedback
+**Day 4 – Issue Categorization & Priority Logic**  
+- Created `src/categorization.py`  
+- Keyword-based category detection (PAYMENT, ACCESS, TECHNICAL, etc.)  
+- Priority rules (Negative + Payment/Access = HIGH)  
+- Action recommendations (Immediate / 24h / Monitor)
 
-**Step 5: Priority Scoring Logic**  
-Sentiment + issue type combined to calculate priority:
-- Negative + Payment / Access → HIGH
-- Negative + General → MEDIUM
-- Neutral → MEDIUM
-- Positive → LOW
-
+**Day 5 – REST API Development (FastAPI)**  
+- Built `src/api/main.py`  
+- Created POST `/feedback/analyze` endpoint  
+- Integrated full pipeline: preprocess → predict → categorize → prioritize → **save to MySQL** → return JSON  
+- Added Pydantic validation & error handling  
+- Local API running at http://127.0.0.1:8000/docs (Swagger UI)
+- 
 **Postman Collection**  
 All API endpoints tested and exported: [postman_collection.json](C:\Users\amand\Desktop\feedback_analysis_system\postman_collection.json)
 
@@ -91,4 +87,5 @@ All API endpoints tested and exported: [postman_collection.json](C:\Users\amand\
 - Final code cleanup (no debug prints, formatted)  
 - Updated README  
 - Exported Postman collection  
+
 - Production-ready local project delivered
